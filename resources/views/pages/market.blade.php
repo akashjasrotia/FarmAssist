@@ -23,7 +23,7 @@
         </form>
     </div>
 
-    @if(isset($marketData['is_simulated']) && $marketData['is_simulated'])
+    <!-- @if(isset($marketData['is_simulated']) && $marketData['is_simulated'])
         <div class="bg-amber-50 text-amber-800 p-5 rounded-2xl border border-amber-200 mb-8 shadow-sm flex gap-4 items-start">
             <svg class="w-6 h-6 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
             <div>
@@ -31,7 +31,7 @@
                 <p class="text-sm mt-1">To connect to the live Government Market API, register for a free key at <strong>data.gov.in</strong> and add it to your <code>.env</code> file as <code>MARKET_API_KEY=your_key</code>.</p>
             </div>
         </div>
-    @endif
+    @endif -->
 
     @if(!$marketData['success'])
         <div class="bg-red-50 text-red-700 p-6 rounded-3xl border border-red-200 mb-8 shadow-sm">

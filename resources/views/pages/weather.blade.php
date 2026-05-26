@@ -78,7 +78,10 @@
                     <h3 class="text-gray-500 font-medium">UV Index</h3>
                 </div>
                 <p class="text-2xl font-bold text-gray-800">{{ $weatherData['daily']['uv_index'] }}</p>
-            </div>
+                <p class="{{ $weatherData['daily']['uv_index'] > 5 ? 'text-red-500' : 'text-green-500' }}">
+                    {{ $weatherData['daily']['uv_index'] > 5 ? 'High UV Index' : 'Low UV Index' }}
+                </p>          
+                </div>
             
             <div class="bg-white/60 backdrop-blur border border-white/40 p-6 rounded-3xl shadow-sm hover:shadow-md transition-shadow">
                 <div class="flex items-center gap-3 mb-2">

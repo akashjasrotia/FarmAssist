@@ -32,4 +32,5 @@ Route::middleware('auth')->group(function () {
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
     // Farmer queries
     Route::post('/queries', [\App\Http\Controllers\FarmerQueryController::class, 'store'])->name('queries.store');
+    Route::post('/queries/{query}/reply', [\App\Http\Controllers\FarmerQueryController::class, 'reply'])->name('queries.reply');
 });

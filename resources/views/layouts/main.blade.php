@@ -19,12 +19,12 @@
         }
     </style>
 </head>
-<body class="antialiased bg-gradient-to-br from-green-50 via-emerald-50 to-teal-100 min-h-screen text-slate-800 flex flex-col">
+<body class="antialiased bg-linear-to-br from-green-50 via-emerald-50 to-teal-100 min-h-screen text-slate-800 flex flex-col">
     <!-- Navbar -->
     @include('partials.navbar')
 
     <!-- Main Content -->
-    <main class="flex-grow w-full">
+    <main class="grow w-full">
         @yield('content')
     </main>
 

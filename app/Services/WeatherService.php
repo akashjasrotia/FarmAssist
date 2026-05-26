@@ -64,9 +64,26 @@ class WeatherService
                 ];
 
             } catch (\Exception $e) {
+                // Fallback: Demo weather data if API fails
                 return [
-                    'success' => false,
-                    'message' => $e->getMessage()
+                    'success' => true,
+                    'location' => ucfirst($city) . ' (Demo Data)',
+                    'current' => [
+                        'temperature' => 29,
+                        'humidity' => 62,
+                        'feels_like' => 31,
+                        'wind_speed' => 8,
+                        'pressure' => 1008,
+                        'weather_code' => 2,
+                        'condition' => 'Partly cloudy',
+                    ],
+                    'daily' => [
+                        'max_temp' => 33,
+                        'min_temp' => 24,
+                        'uv_index' => 7,
+                    ],
+                    'demo' => true,
+                    'message' => 'Live weather data is unavailable. Showing demo data.'
                 ];
             }
         });

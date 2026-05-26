@@ -43,7 +43,6 @@ class DiseasePredictionService
                 'reason' => "Current temp ({$temp}°C) and humidity ({$humidity}%) " . ($rustRisk == 'High' ? 'are ideal for fungal spores to germinate.' : 'do not heavily favor spore germination.')
             ];
 
-            // Powdery Mildew: Thrives in 15-22 C and lower humidity is okay, but high humidity spreads it
             $mildewRisk = ($temp >= 15 && $temp <= 22 && $humidity > 60) ? 'Medium' : 'Low';
             $predictions[] = [
                 'disease' => 'Powdery Mildew',
@@ -52,7 +51,6 @@ class DiseasePredictionService
             ];
         } 
         elseif (strtolower($crop) === 'rice') {
-            // Rice Blast: Thrives in 25-28 C and High Humidity (>85%)
             $blastRisk = 'Low';
             if ($temp >= 25 && $temp <= 30 && $humidity >= 85) {
                 $blastRisk = 'High';
@@ -65,7 +63,6 @@ class DiseasePredictionService
                 'reason' => "Current temp ({$temp}°C) and humidity ({$humidity}%) " . ($blastRisk == 'High' ? 'create a highly conducive environment for Pyricularia oryzae.' : 'are not optimal for the pathogen.')
             ];
 
-            // Bacterial Leaf Blight: Thrives in 25-34 C and High Humidity
             $blightRisk = ($temp >= 25 && $humidity >= 80) ? 'Medium' : 'Low';
             $predictions[] = [
                 'disease' => 'Bacterial Leaf Blight',
@@ -74,7 +71,6 @@ class DiseasePredictionService
             ];
         }
         elseif (strtolower($crop) === 'cotton') {
-            // Cotton Leaf Curl Virus: Vector (whitefly) thrives in hot dry weather
             $curlRisk = ($temp >= 30 && $humidity < 60) ? 'High' : 'Low';
             $predictions[] = [
                 'disease' => 'Cotton Leaf Curl Virus (CLCuV)',

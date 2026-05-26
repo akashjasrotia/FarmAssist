@@ -6,13 +6,13 @@
 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
     <!-- Hero Section -->
     <div class="relative rounded-3xl overflow-hidden bg-emerald-900 shadow-2xl mb-20">
-        <div class="absolute inset-0 bg-gradient-to-r from-emerald-900 to-green-800 opacity-90"></div>
+    <div class="absolute inset-0 bg-linear-to-r from-emerald-900 to-green-800 opacity-90"></div>
         <div class="relative px-8 py-24 md:py-32 flex flex-col items-center text-center">
             <span class="px-4 py-1.5 rounded-full bg-emerald-800/50 text-emerald-100 text-sm font-semibold tracking-wide border border-emerald-500/30 mb-6 backdrop-blur-sm">
                 Empowering the Future of Farming
             </span>
             <h1 class="text-4xl md:text-6xl font-extrabold text-white mb-6 tracking-tight">
-                Grow Smarter with <span class="text-transparent bg-clip-text bg-gradient-to-r from-green-300 to-emerald-200">FarmAssist</span>
+                Grow Smarter with <span class="text-transparent bg-clip-text bg-linear-to-r from-green-300 to-emerald-200">FarmAssist</span>
             </h1>
             <p class="text-lg md:text-xl text-emerald-100 max-w-2xl mb-10 font-light leading-relaxed">
                 Your intelligent companion for modern agriculture. Get real-time weather, AI crop recommendations, market prices, and disease detection all in one place.

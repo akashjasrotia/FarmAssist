@@ -10,8 +10,12 @@ class DashboardController extends Controller
     public function index()
     {
         $user = Auth::user();
-        $queries = $user->farmerQueries()->latest()->get();
-        
-        return view('dashboard', compact('user', 'queries'));
+        // User's own queries
+        $myQueries = $user->farmerQueries()->latest()->get();
+        // All other users' queries (open only)
+        $otherQueries = \App\Models\FarmerQuery::where('user_id', '!=', $user->id)
+            ->where('status', 'open')
+            ->latest()->get();
+        return view('dashboard', compact('user', 'myQueries', 'otherQueries'));
     }
 }

@@ -141,6 +141,9 @@ class PageController extends Controller
 
     public function schemes()
     {
-        return view('pages.schemes');
+        $service = app(\App\Services\SchemeService::class);
+        $data = $service->fetchSchemes();
+
+        return view('pages.schemes', ['schemesData' => $data]);
     }
 }

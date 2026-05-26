@@ -5,7 +5,7 @@
 @section('content')
 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
     <!-- Welcome Header -->
-    <div class="bg-gradient-to-r from-emerald-600 to-teal-700 rounded-3xl p-8 md:p-10 text-white shadow-xl mb-10 relative overflow-hidden">
+    <div class="bg-linear-to-r from-emerald-600 to-teal-700 rounded-3xl p-8 md:p-10 text-white shadow-xl mb-10 relative overflow-hidden">
         <div class="absolute right-0 top-0 w-64 h-64 bg-white opacity-10 rounded-full blur-3xl transform translate-x-1/2 -translate-y-1/2"></div>
         <div class="relative z-10 flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
             <div>
@@ -18,7 +18,7 @@
             </div>
             <div class="bg-white/10 backdrop-blur border border-white/20 rounded-2xl p-4 text-center">
                 <p class="text-sm font-medium text-emerald-100 mb-1">Total Queries</p>
-                <p class="text-3xl font-extrabold">{{ $queries->count() }}</p>
+                <p class="text-3xl font-extrabold">{{ $myQueries->count() }}</p>
             </div>
         </div>
     </div>
@@ -49,7 +49,7 @@
             </div>
 
             <!-- Quick Actions -->
-            <div class="bg-gradient-to-br from-amber-50 to-orange-50 rounded-3xl p-6 border border-orange-100 shadow-sm">
+            <div class="bg-linear-to-br from-amber-50 to-orange-50 rounded-3xl p-6 border border-orange-100 shadow-sm">
                 <h3 class="text-lg font-bold text-amber-900 mb-4">Quick Actions</h3>
                 <div class="space-y-3">
                     <a href="{{ route('weather') }}" class="flex items-center gap-3 p-3 bg-white rounded-xl shadow-sm hover:shadow transition-shadow text-gray-700 font-medium">
@@ -64,17 +64,17 @@
             </div>
         </div>
 
-        <!-- Queries Main Content -->
-        <div class="lg:col-span-2">
-            <div class="bg-white rounded-3xl p-6 md:p-8 shadow-md border border-emerald-100 h-full">
+
+        <!-- My Queries Section -->
+        <div class="lg:col-span-2 mb-12">
+            <div class="bg-white rounded-3xl p-6 md:p-8 shadow-md border border-emerald-100 h-full mb-10">
                 <div class="flex justify-between items-center mb-6">
-                    <h2 class="text-2xl font-bold text-gray-900">Your Consultations</h2>
+                    <h2 class="text-2xl font-bold text-gray-900">Your Queries</h2>
                     <button id="openQueryBtn" type="button" class="px-4 py-2 bg-emerald-600 text-white rounded-xl font-bold text-sm shadow hover:bg-emerald-700 transition-colors flex items-center gap-2">
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
                         New Query
                     </button>
                 </div>
-
                 <!-- New Query Form (hidden by default) -->
                 <div id="newQueryForm" class="mb-6 bg-white p-6 rounded-2xl border border-emerald-50 shadow-sm hidden">
                     @if(session('success'))
@@ -98,8 +98,7 @@
                         </div>
                     </form>
                 </div>
-
-                @if($queries->isEmpty())
+                @if($myQueries->isEmpty())
                     <div class="text-center py-12 bg-gray-50 rounded-2xl border border-dashed border-gray-200">
                         <div class="w-16 h-16 bg-white rounded-full flex items-center justify-center mx-auto mb-4 shadow-sm text-gray-400">
                             <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"></path></svg>
@@ -110,7 +109,7 @@
                     </div>
                 @else
                     <div class="space-y-4">
-                        @foreach($queries as $query)
+                        @foreach($myQueries as $query)
                             <div class="p-5 border border-gray-100 rounded-2xl hover:border-emerald-200 hover:shadow-md transition-all bg-gray-50 hover:bg-white group">
                                 <div class="flex justify-between items-start mb-2">
                                     <h4 class="font-bold text-gray-900 text-lg group-hover:text-emerald-700 transition-colors">{{ $query->title }}</h4>
@@ -128,8 +127,52 @@
                                 <p class="text-gray-600 text-sm mb-4 line-clamp-2">{{ $query->description }}</p>
                                 <div class="flex justify-between items-center text-xs text-gray-500 font-medium">
                                     <span>Posted on {{ $query->created_at->format('M d, Y') }}</span>
-                                    <button class="text-emerald-600 font-bold group-hover:underline">View Reply →</button>
+                                    @if($query->reply)
+                                        <span class="text-emerald-600 font-bold">Replied</span>
+                                    @else
+                                        <span class="text-gray-400">No reply yet</span>
+                                    @endif
                                 </div>
+                                @if($query->reply)
+                                    <div class="mt-3 p-3 bg-emerald-50 border border-emerald-100 rounded-xl">
+                                        <div class="text-xs text-gray-500 mb-1">Reply:</div>
+                                        <div class="text-gray-800">{{ $query->reply }}</div>
+                                    </div>
+                                @endif
+                            </div>
+                        @endforeach
+                    </div>
+                @endif
+            </div>
+
+            <!-- Other Users' Queries Section -->
+            <div class="bg-white rounded-3xl p-6 md:p-8 shadow-md border border-emerald-100 h-full">
+                <h2 class="text-2xl font-bold text-gray-900 mb-6">Community Queries (Reply to Others)</h2>
+                @if($otherQueries->isEmpty())
+                    <div class="text-center py-12 bg-gray-50 rounded-2xl border border-dashed border-gray-200">
+                        <div class="w-16 h-16 bg-white rounded-full flex items-center justify-center mx-auto mb-4 shadow-sm text-gray-400">
+                            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"></path></svg>
+                        </div>
+                        <h3 class="text-lg font-bold text-gray-900 mb-1">No community queries</h3>
+                        <p class="text-gray-500 mb-4">You have replied to all available queries.</p>
+                    </div>
+                @else
+                    <div class="space-y-4">
+                        @foreach($otherQueries as $query)
+                            <div class="p-5 border border-gray-100 rounded-2xl hover:border-emerald-200 hover:shadow-md transition-all bg-gray-50 hover:bg-white group">
+                                <div class="flex justify-between items-start mb-2">
+                                    <h4 class="font-bold text-gray-900 text-lg group-hover:text-emerald-700 transition-colors">{{ $query->title }}</h4>
+                                    <span class="px-2.5 py-1 bg-blue-100 text-blue-700 text-xs font-bold rounded-md uppercase tracking-wider">Open</span>
+                                </div>
+                                <p class="text-gray-600 text-sm mb-4 line-clamp-2">{{ $query->description }}</p>
+                                <div class="flex justify-between items-center text-xs text-gray-500 font-medium mb-2">
+                                    <span>Posted by {{ $query->user->name }} on {{ $query->created_at->format('M d, Y') }}</span>
+                                </div>
+                                <form method="POST" action="{{ route('queries.reply', $query) }}" class="mt-2 flex gap-2 items-end">
+                                    @csrf
+                                    <textarea name="reply" rows="2" required class="w-full px-3 py-2 rounded-lg border border-emerald-200 focus:ring-2 focus:ring-emerald-500 outline-none" placeholder="Write your reply..."></textarea>
+                                    <button type="submit" class="px-4 py-2 bg-emerald-600 text-white rounded-xl font-bold">Reply</button>
+                                </form>
                             </div>
                         @endforeach
                     </div>
